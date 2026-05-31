@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "package": "com.minenash.rebindallthekeys.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "minVersion": "0.8",
+  "refmap": "rebindallthekeys.refmap.json",
+  "client": [
+    "MinecraftMixin",
+    "LocalPlayerMixin",
+    "KeyboardHandlerMixin",
+    "MouseHandlerMixin",
+    "ScreenMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "_comment": "RebindAllTheKeys — NeoForge port — English translations",
+
+  "category.rebindallthekeys": "Rebind All The Keys",
+
+  "key.rebindallthekeys.sprint_toggle":          "Sprint Toggle",
+  "key.rebindallthekeys.sneak_toggle":           "Sneak Toggle",
+  "key.rebindallthekeys.fly_toggle":             "Fly Toggle",
+
+  "key.rebindallthekeys.hotbar_next":            "Hotbar Next Slot",
+  "key.rebindallthekeys.hotbar_prev":            "Hotbar Previous Slot",
+
+  "key.rebindallthekeys.screen_primary":         "Screen Primary (Left Click)",
+  "key.rebindallthekeys.screen_secondary":       "Screen Secondary (Right Click)",
+
+  "key.rebindallthekeys.dismount":               "Dismount",
+  "key.rebindallthekeys.drop_stack_modifier":    "Drop Stack Modifier",
+
+  "key.rebindallthekeys.scroll_up":              "Scroll Up",
+  "key.rebindallthekeys.scroll_down":            "Scroll Down",
+
+  "key.rebindallthekeys.server_screen_refresh":  "Server Screen Refresh",
+  "key.rebindallthekeys.quit_menu":              "Quit / Close Menu",
+
+  "key.rebindallthekeys.render_distance_inc":    "Render Distance +",
+  "key.rebindallthekeys.render_distance_dec":    "Render Distance -",
+
+  "key.rebindallthekeys.gamemode_survival":      "Gamemode: Survival",
+  "key.rebindallthekeys.gamemode_creative":      "Gamemode: Creative",
+  "key.rebindallthekeys.gamemode_adventure":     "Gamemode: Adventure",
+  "key.rebindallthekeys.gamemode_spectator":     "Gamemode: Spectator",
+
+  "key.rebindallthekeys.debug_hitboxes":         "Debug: Toggle Hitboxes (F3+B)",
+  "key.rebindallthekeys.debug_copy_coords":      "Debug: Copy Coordinates (F3+C)",
+  "key.rebindallthekeys.debug_reload_chunks":    "Debug: Reload Chunks (F3+A)",
+  "key.rebindallthekeys.debug_list_keybinds":    "Debug: List Keybinds (F3+Q)",
+  "key.rebindallthekeys.debug_toggle_profiler":  "Debug: Start/Stop Profile (F3+L)",
+  "key.rebindallthekeys.debug_pause_game":       "Debug: Pause Game (F3+P)",
+  "key.rebindallthekeys.debug_toggle_fog":       "Debug: Toggle Fog (F3+F)",
+  "key.rebindallthekeys.debug_fps_tps":          "Debug: FPS & TPS (F3+2)",
+  "key.rebindallthekeys.debug_packet_size":      "Debug: Packet Size & Ping (F3+3)",
+  "key.rebindallthekeys.debug_item_nametags":    "Debug: Toggle Item Tooltips (F3+H)",
+  "key.rebindallthekeys.debug_reload_resources": "Debug: Reload Resources (F3+T)",
+  "key.rebindallthekeys.debug_toggle_gamemode":  "Debug: Switch to Prev Gamemode (F3+N)"
+}

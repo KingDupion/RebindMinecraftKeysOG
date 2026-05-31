@@ -1,0 +1,118 @@
+// -------------------------------------------------------
+// NeoGradle 7.1.20 build script
+// NeoForge 21.1.231  |  Minecraft 1.21.1  |  Java 21
+// -------------------------------------------------------
+
+plugins {
+    // The NeoGradle userdev plugin handles everything:
+    // decompiling Minecraft, applying NeoForge patches, run configs, etc.
+    id 'net.neoforged.gradle.userdev' version '7.1.20'
+    id 'idea'
+}
+
+// -------------------------------------------------------
+// Gradle wrapper version pin
+// -------------------------------------------------------
+// The wrapper properties file (gradle/wrapper/gradle-wrapper.properties) is the
+// source of truth, but pinning it here makes `gradlew wrapper` regenerate correctly.
+tasks.named('wrapper', Wrapper).configure {
+    // BIN downloads only the binary (smaller). Change to ALL for in-IDE source docs.
+    distributionType = Wrapper.DistributionType.BIN
+}
+
+// -------------------------------------------------------
+// Project identity
+// -------------------------------------------------------
+version = mod_version      // from gradle.properties
+group   = mod_group_id     // from gradle.properties
+
+base {
+    archivesName = mod_id  // Output jar: rebindallthekeys-1.6.0.jar
+}
+
+// -------------------------------------------------------
+// Java 21 toolchain
+// -------------------------------------------------------
+// The foojay toolchain resolver (settings.gradle) will download JDK 21
+// automatically if it isn't installed, matching the Minecraft requirement.
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(21)
+}
+
+// -------------------------------------------------------
+// NeoGradle run configurations
+// -------------------------------------------------------
+runs {
+    configureEach {
+        // Extra Forge/NeoForge logging — useful while developing.
+        systemProperty 'forge.logging.markers', 'REGISTRIES'
+        systemProperty 'forge.logging.console.level', 'debug'
+
+        // Include this mod's sources in all run configs.
+        modSource project.sourceSets.main
+    }
+
+    client {
+        // Client run — launches Minecraft with NeoForge and your mod loaded.
+        // Game files appear in runs/client/ .
+        systemProperty 'neoforge.enabledGameTestNamespaces', mod_id
+    }
+
+    server {
+        // Server run — note: this is a CLIENT-ONLY mod so the server run is
+        // intentionally kept but will have no keybind functionality.
+        systemProperty 'neoforge.enabledGameTestNamespaces', mod_id
+        programArgument '--nogui'
+    }
+
+    data {
+        // Data generation run (not used by this mod, kept for completeness).
+        programArguments.addAll '--mod', mod_id,
+                '--all',
+                '--output', file('src/generated/resources/').absolutePath,
+                '--existing', file('src/main/resources/').absolutePath
+    }
+}
+
+// -------------------------------------------------------
+// Dependencies
+// -------------------------------------------------------
+repositories {
+    // Place any additional mod dependencies here.
+    // E.g.:  maven { url = 'https://maven.example.com/' }
+}
+
+dependencies {
+    // NeoForge itself — NeoGradle resolves the Minecraft + NeoForge dev jar.
+    implementation "net.neoforged:neoforge:${neo_version}"
+}
+
+// -------------------------------------------------------
+// Resource processing — fill placeholders in neoforge.mods.toml
+// -------------------------------------------------------
+tasks.withType(ProcessResources).configureEach {
+    var replaceProperties = [
+            minecraft_version      : mc_version,
+            minecraft_version_range: mc_version_range,
+            neo_version            : neo_version,
+            loader_version_range   : loader_version_range,
+            mod_id                 : mod_id,
+            mod_name               : mod_name,
+            mod_license            : mod_license,
+            mod_version            : mod_version,
+            mod_authors            : mod_authors,
+            mod_description        : mod_description
+    ]
+    inputs.properties replaceProperties
+
+    // Substitute ${var} placeholders in the TOML file at build time.
+    filesMatching(['META-INF/neoforge.mods.toml']) {
+        expand replaceProperties
+    }
+}
+
+// -------------------------------------------------------
+// Source sets
+// -------------------------------------------------------
+// Include the data generation output folder as a resource source.
+sourceSets.main.resources { srcDir 'src/generated/resources' }

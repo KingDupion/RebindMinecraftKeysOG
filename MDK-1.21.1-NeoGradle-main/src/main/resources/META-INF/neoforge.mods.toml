@@ -1,0 +1,66 @@
+# ------------------------------------------------------------------
+# neoforge.mods.toml
+# Mod metadata for NeoForge 21.1.x  /  Minecraft 1.21.1
+#
+# ${variables} are substituted by Gradle's ProcessResources task
+# using values from gradle.properties.
+# ------------------------------------------------------------------
+
+# "javafml" is the standard Forge Mod Loader used by NeoForge.
+modLoader = "javafml"
+
+# FML loader version range.  [1,) = any version >= 1 (covers NeoForge 21.x / FML 4.x).
+loaderVersion = "${loader_version_range}"
+
+license = "${mod_license}"
+
+issueTrackerURL = "https://github.com/Minenash/RebindAllTheKeys/issues"
+
+# ------------------------------------------------------------------
+# Mod declaration
+# ------------------------------------------------------------------
+[[mods]]
+    modId       = "${mod_id}"
+    version     = "${mod_version}"
+    displayName = "${mod_name}"
+    authors     = "${mod_authors}"
+    description = '''
+${mod_description}
+
+Supports configurable modes:
+  Sprint — Hold / Toggle / Persistent
+  Sneak  — Hold / Toggle / Persistent / Grounded
+  Fly    — Hold / Toggle
+
+All debug key shortcuts (F3+B, F3+H, F3+N, etc.) are also rebindable.
+'''
+
+# logoFile is optional — add a 512x512 PNG to src/main/resources/ if you want one.
+# logoFile = "rebindallthekeys.png"
+
+# ------------------------------------------------------------------
+# Dependencies
+# ------------------------------------------------------------------
+
+# NeoForge dependency — require at least the exact version we compiled against.
+[[dependencies.${mod_id}]]
+    modId        = "neoforge"
+    type         = "required"
+    versionRange = "[${neo_version},)"
+    ordering     = "NONE"
+    side         = "BOTH"
+
+# Minecraft dependency.
+[[dependencies.${mod_id}]]
+    modId        = "minecraft"
+    type         = "required"
+    versionRange = "${minecraft_version_range}"
+    ordering     = "NONE"
+    side         = "BOTH"
+
+# ------------------------------------------------------------------
+# Mixin configuration
+# Tells NeoForge/FML to load and apply our mixin JSON at startup.
+# ------------------------------------------------------------------
+[[mixins]]
+    config = "${mod_id}.mixins.json"
